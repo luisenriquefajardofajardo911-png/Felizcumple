@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Cumpleaños!</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #06c7e1;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .container {
+            background: antiquewhite;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            max-width: 680px;
+            margin: auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 34px;
+            margin-bottom: 25px;
+            color:red
+        }
+
+        h2 {
+            margin-top: 30px;
+            color:#a40101
+        }
+
+        p {
+            font-size: 20px;
+            line-height: 1.2;
+            color:rgb(0, 0, 0)
+        }
+
+        #carta {
+            display: none;
+            margin-top: 20px;
+            
+        }
+
+        button {
+            background-color: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+            position: relative;
+            z-index: 20;
+        }
+
+        button:hover {
+            background-color: #cc0000;
+            transform: scale(1.05);
+        }
+
+        /* =========================
+           CORAZONES QUE CAEN
+           ========================= */
+
+        .corazon {
+            position: fixed;
+            top: -50px;
+            left: 0;
+            color: #0798ff;
+            font-size: 25px;
+            pointer-events: none;
+            z-index: 5;
+
+            animation-name: caer;
+            animation-timing-function: linear;
+            animation-fill-mode: forwards;
+        }
+
+        @keyframes caer {
+            0% {
+                transform: translateY(-50px) rotate(0deg);
+                opacity: 1;
+            }
+
+            25% {
+                transform: translateY(25vh) rotate(20deg);
+            }
+
+            50% {
+                transform: translateY(50vh) rotate(-20deg);
+            }
+
+            75% {
+                transform: translateY(75vh) rotate(20deg);
+            }
+
+            100% {
+                transform: translateY(110vh) rotate(-20deg);
+                opacity: 0.2;
+            }
+        }
+
+        /* Para celulares */
+        @media (max-width: 600px) {
+            body {
+                padding: 20px;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            p {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>
+            ¡Felicidades tienes un mensaje especial! 💌
+        </h1>
+
+        <p>
+            Haz clic en el botón para abrir tu carta,
+            con mucho amor de tu novio Luis.
+        </p>
+
+        <button onclick="abrirCarta()">
+            💌 Abrir Carta 🎵
+        </button>
+
+        <div id="carta">
+
+            <h2>
+                ¡Feliz Cumpleaño Amor Mio! 🎉
+            </h2>
+
+            <p>
+                Hoy es un día tan especial para mí, para ti y para muchas
+                personas ¡hoy es tu cumpleaños mi amor! te deseo todas las
+                risas, enojos y metas logradas que te propongas, recuerda que
+                una de mis felicidades es verte sonreír y estar contenta,
+                te deseo muchos años más de vida y espero que todos esos años
+                sean a mi lado mi amor jeje en fin: te amo mi amor bello y te
+                deseo un feliz día y un hermoso cumpleaños
+                "felices 18 amor" ❤️
+            </p>
+
+            <img src="yeni.jpeg" width="350" height="400">
+
+        </div>
+
+    </div>
+
+    <!-- MÚSICA -->
+    <audio id="cancion" loop>
+        <source src="Prince Royce - Nada (audio).mp3" type="audio/mpeg">
+    </audio>
+
+
+    <script>
+
+        /* =========================
+           ABRIR LA CARTA
+           ========================= */
+
+        function abrirCarta() {
+
+            // Reproducir música
+            const audio = document.getElementById("cancion");
+            audio.play();
+
+            // Mostrar carta
+            document.getElementById("carta").style.display = "block";
+
+            // Ocultar botón
+            document.querySelector("button").style.display = "none";
+        }
+
+
+        /* =========================
+           CORAZONES INFINITOS ❤️
+           ========================= */
+
+        function crearCorazon() {
+
+            const corazon = document.createElement("div");
+
+            corazon.classList.add("corazon");
+
+            // Diferentes corazones
+            const corazones = ["❤️", "💕", "💗", "💖", "💓", "💘"];
+
+            corazon.innerHTML =
+                corazones[Math.floor(Math.random() * corazones.length)];
+
+            // Posición horizontal aleatoria
+            corazon.style.left =
+                Math.random() * 100 + "vw";
+
+            // Tamaño aleatorio
+            const tamaño =
+                Math.random() * 25 + 15;
+
+            corazon.style.fontSize =
+                tamaño + "px";
+
+            // Velocidad aleatoria
+            const velocidad =
+                Math.random() * 5 + 5;
+
+            corazon.style.animationDuration =
+                velocidad + "s";
+
+            // Transparencia aleatoria
+            corazon.style.opacity =
+                Math.random() * 0.6 + 0.4;
+
+            // Agregar corazón a la página
+            document.body.appendChild(corazon);
+
+            // Eliminarlo cuando termine de caer
+            setTimeout(function() {
+                corazon.remove();
+            }, velocidad * 1000);
+        }
+
+
+        /* =========================
+           CREAR CORAZONES SIN PARAR
+           ========================= */
+
+        setInterval(crearCorazon, 250);
+
+
+        /* Crear algunos inmediatamente al cargar */
+        for (let i = 0; i < 15; i++) {
+            setTimeout(crearCorazon, i * 150);
+        }
+
+    </script>
+
+</body>
+</html>
